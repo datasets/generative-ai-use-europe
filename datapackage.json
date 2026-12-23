@@ -1,0 +1,1229 @@
+{
+  "name": "generative-ai-use-europe",
+  "title": "Generative AI Use by Country in Europe",
+  "description": "Share of people who use generative AI tools such as ChatGPT in 35 European countries, by age, sex, education and work, and what they use them for. In the EU it rose from a third in 2025 to nearly half in 2026.",
+  "keywords": [
+    "generative ai use by country",
+    "chatgpt users by country",
+    "ai adoption europe",
+    "ai use by age",
+    "people using ai",
+    "ai statistics",
+    "eurostat ai use",
+    "generative ai at work",
+    "reasons for not using ai"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "DataHub's compilation and documentation only; Eurostat's figures remain under Eurostat's own reuse policy"
+    }
+  ],
+  "sourceLicenses": [
+    {
+      "name": "Eurostat-reuse-policy",
+      "title": "Eurostat copyright notice and free re-use of data (free reuse, commercial or not, source to be acknowledged)",
+      "path": "https://ec.europa.eu/eurostat/help/copyright-notice",
+      "scope": "All Eurostat figures in this dataset"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Individuals - use of generative AI tools (isoc_ai_iaiu)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ai_iaiu/default/table?lang=en"
+    },
+    {
+      "title": "Eurostat, Individuals - reasons for not using generative AI tools (isoc_ai_iaiuxr)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ai_iaiuxr/default/table?lang=en"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 430,
+    "gate": {
+      "minRows": 1432,
+      "key": [
+        "year",
+        "country_code",
+        "breakdown",
+        "group"
+      ],
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "data/reasons.csv": {
+          "minRows": 1449,
+          "key": [
+            "year",
+            "country_code",
+            "breakdown",
+            "group"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        },
+        "data/latest.csv": {
+          "minRows": 36,
+          "key": "country_code",
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/use.csv",
+      "name": "use",
+      "title": "Share of people using generative AI and what for, by country and group",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "country_code",
+          "breakdown",
+          "group"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the survey.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country in plain English, or EU average for Eurostat's figure for all 27 members.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "EU average",
+                "Austria",
+                "Belgium",
+                "Bulgaria",
+                "Croatia",
+                "Cyprus",
+                "Czechia",
+                "Denmark",
+                "Estonia",
+                "Finland",
+                "France",
+                "Germany",
+                "Greece",
+                "Hungary",
+                "Ireland",
+                "Italy",
+                "Latvia",
+                "Lithuania",
+                "Luxembourg",
+                "Malta",
+                "Netherlands",
+                "Poland",
+                "Portugal",
+                "Romania",
+                "Slovakia",
+                "Slovenia",
+                "Spain",
+                "Sweden",
+                "Albania",
+                "Bosnia and Herzegovina",
+                "Iceland",
+                "Montenegro",
+                "North Macedonia",
+                "Norway",
+                "Serbia",
+                "Switzerland",
+                "Türkiye"
+              ]
+            }
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Two-letter ISO country code; EU for the EU average.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "EU",
+                "AT",
+                "BE",
+                "BG",
+                "HR",
+                "CY",
+                "CZ",
+                "DK",
+                "EE",
+                "FI",
+                "FR",
+                "DE",
+                "GR",
+                "HU",
+                "IE",
+                "IT",
+                "LV",
+                "LT",
+                "LU",
+                "MT",
+                "NL",
+                "PL",
+                "PT",
+                "RO",
+                "SK",
+                "SI",
+                "ES",
+                "SE",
+                "AL",
+                "BA",
+                "IS",
+                "ME",
+                "MK",
+                "NO",
+                "RS",
+                "CH",
+                "TR"
+              ]
+            }
+          },
+          {
+            "name": "breakdown",
+            "type": "string",
+            "description": "How people are split: Everyone, Age, Sex, Education, Work status, Occupation or Area.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Everyone",
+                "Age",
+                "Sex",
+                "Education",
+                "Work status",
+                "Occupation",
+                "Area"
+              ]
+            }
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "The group within that split. All groups are people aged 16 to 74, except the 75 to 89 age group.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Aged 16 to 74",
+                "16 to 24",
+                "25 to 34",
+                "35 to 44",
+                "45 to 54",
+                "55 to 64",
+                "65 to 74",
+                "75 to 89",
+                "Women",
+                "Men",
+                "Low",
+                "Medium",
+                "High",
+                "In work",
+                "Unemployed",
+                "Student",
+                "Retired or not working",
+                "Non-manual",
+                "Manual",
+                "Cities",
+                "Towns and suburbs",
+                "Rural areas"
+              ]
+            }
+          },
+          {
+            "name": "any_use",
+            "type": "number",
+            "description": "Used a generative AI tool in the last three months, % of everyone in the group.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "private",
+            "type": "number",
+            "description": "Used it for private purposes, % of everyone in the group.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "work",
+            "type": "number",
+            "description": "Used it for work, % of everyone in the group.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "study",
+            "type": "number",
+            "description": "Used it for formal education such as school or university, % of everyone in the group.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "low_reliability",
+            "type": "boolean",
+            "description": "True if Eurostat marks it as unreliable, because fewer than 50 people were behind the figure. Applies to any_use."
+          },
+          {
+            "name": "purposes_low_reliability",
+            "type": "boolean",
+            "description": "The same for private, work and study, which rest on the number of users asked. They are blank where Eurostat withholds them."
+          },
+          {
+            "name": "doubtful",
+            "type": "boolean",
+            "description": "True if DataHub thinks private and work were swapped at source for that country and year."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/reasons.csv",
+      "name": "reasons",
+      "title": "Why internet users have not used generative AI, by country and group",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "country_code",
+          "breakdown",
+          "group"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the survey.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country in plain English, or EU average for Eurostat's figure for all 27 members.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "EU average",
+                "Austria",
+                "Belgium",
+                "Bulgaria",
+                "Croatia",
+                "Cyprus",
+                "Czechia",
+                "Denmark",
+                "Estonia",
+                "Finland",
+                "France",
+                "Germany",
+                "Greece",
+                "Hungary",
+                "Ireland",
+                "Italy",
+                "Latvia",
+                "Lithuania",
+                "Luxembourg",
+                "Malta",
+                "Netherlands",
+                "Poland",
+                "Portugal",
+                "Romania",
+                "Slovakia",
+                "Slovenia",
+                "Spain",
+                "Sweden",
+                "Albania",
+                "Bosnia and Herzegovina",
+                "Iceland",
+                "Montenegro",
+                "North Macedonia",
+                "Norway",
+                "Serbia",
+                "Switzerland",
+                "Türkiye"
+              ]
+            }
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Two-letter ISO country code; EU for the EU average.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "EU",
+                "AT",
+                "BE",
+                "BG",
+                "HR",
+                "CY",
+                "CZ",
+                "DK",
+                "EE",
+                "FI",
+                "FR",
+                "DE",
+                "GR",
+                "HU",
+                "IE",
+                "IT",
+                "LV",
+                "LT",
+                "LU",
+                "MT",
+                "NL",
+                "PL",
+                "PT",
+                "RO",
+                "SK",
+                "SI",
+                "ES",
+                "SE",
+                "AL",
+                "BA",
+                "IS",
+                "ME",
+                "MK",
+                "NO",
+                "RS",
+                "CH",
+                "TR"
+              ]
+            }
+          },
+          {
+            "name": "breakdown",
+            "type": "string",
+            "description": "How people are split: Everyone, Age, Sex, Education, Work status, Occupation or Area.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Everyone",
+                "Age",
+                "Sex",
+                "Education",
+                "Work status",
+                "Occupation",
+                "Area"
+              ]
+            }
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "The group within that split. All groups are people aged 16 to 74, except the 75 to 89 age group.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Aged 16 to 74",
+                "16 to 24",
+                "25 to 34",
+                "35 to 44",
+                "45 to 54",
+                "55 to 64",
+                "65 to 74",
+                "75 to 89",
+                "Women",
+                "Men",
+                "Low",
+                "Medium",
+                "High",
+                "In work",
+                "Unemployed",
+                "Student",
+                "Retired or not working",
+                "Non-manual",
+                "Manual",
+                "Cities",
+                "Towns and suburbs",
+                "Rural areas"
+              ]
+            }
+          },
+          {
+            "name": "no_need",
+            "type": "number",
+            "description": "No need, % of internet users in the group who had not used generative AI.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "did_not_know_they_existed",
+            "type": "number",
+            "description": "Did not know the tools existed, same base.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "did_not_know_how",
+            "type": "number",
+            "description": "Did not know how to use them, same base.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "privacy_or_security",
+            "type": "number",
+            "description": "Concerns about privacy, security or safety, same base.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "ethics",
+            "type": "number",
+            "description": "Ethical concerns, same base. Not asked in 2025, so blank that year.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "other",
+            "type": "number",
+            "description": "Another reason, same base.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "low_reliability",
+            "type": "boolean",
+            "description": "True if Eurostat marks it as unreliable, because fewer than 50 people were behind the figure."
+          },
+          {
+            "name": "doubtful",
+            "type": "boolean",
+            "description": "True if DataHub thinks some answers were swapped at source for that country and year."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/latest.csv",
+      "name": "latest",
+      "title": "Newest figure for each country, the change on the year before, and use by age",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country_code"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country in plain English, or EU average for Eurostat's figure for all 27 members.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "EU average",
+                "Austria",
+                "Belgium",
+                "Bulgaria",
+                "Croatia",
+                "Cyprus",
+                "Czechia",
+                "Denmark",
+                "Estonia",
+                "Finland",
+                "France",
+                "Germany",
+                "Greece",
+                "Hungary",
+                "Ireland",
+                "Italy",
+                "Latvia",
+                "Lithuania",
+                "Luxembourg",
+                "Malta",
+                "Netherlands",
+                "Poland",
+                "Portugal",
+                "Romania",
+                "Slovakia",
+                "Slovenia",
+                "Spain",
+                "Sweden",
+                "Albania",
+                "Bosnia and Herzegovina",
+                "Iceland",
+                "Montenegro",
+                "North Macedonia",
+                "Norway",
+                "Serbia",
+                "Switzerland",
+                "Türkiye"
+              ]
+            }
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Two-letter ISO country code; EU for the EU average.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "EU",
+                "AT",
+                "BE",
+                "BG",
+                "HR",
+                "CY",
+                "CZ",
+                "DK",
+                "EE",
+                "FI",
+                "FR",
+                "DE",
+                "GR",
+                "HU",
+                "IE",
+                "IT",
+                "LV",
+                "LT",
+                "LU",
+                "MT",
+                "NL",
+                "PL",
+                "PT",
+                "RO",
+                "SK",
+                "SI",
+                "ES",
+                "SE",
+                "AL",
+                "BA",
+                "IS",
+                "ME",
+                "MK",
+                "NO",
+                "RS",
+                "CH",
+                "TR"
+              ]
+            }
+          },
+          {
+            "name": "membership",
+            "type": "string",
+            "description": "EU member, Outside the EU, or EU average.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "EU average",
+                "EU member",
+                "Outside the EU"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Newest year with a figure for that country.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "any_use",
+            "type": "number",
+            "description": "Used a generative AI tool in the last three months, % of people aged 16 to 74.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "any_use_year_earlier",
+            "type": "number",
+            "description": "The same a year earlier. Blank if Eurostat has no figure.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "change_points",
+            "type": "number",
+            "description": "Change on the year before, in percentage points."
+          },
+          {
+            "name": "age_16_to_24",
+            "type": "number",
+            "description": "Used it, % of people aged 16 to 24, newest year.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "age_25_to_34",
+            "type": "number",
+            "description": "Used it, % of people aged 25 to 34, newest year.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "age_35_to_44",
+            "type": "number",
+            "description": "Used it, % of people aged 35 to 44, newest year.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "age_45_to_54",
+            "type": "number",
+            "description": "Used it, % of people aged 45 to 54, newest year.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "age_55_to_64",
+            "type": "number",
+            "description": "Used it, % of people aged 55 to 64, newest year.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "age_65_to_74",
+            "type": "number",
+            "description": "Used it, % of people aged 65 to 74, newest year.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "use-by-country",
+      "title": "Seven in ten people in Norway used generative AI in 2026, but only three in ten in Italy",
+      "description": "Share of people aged 16 to 74 who used a generative AI tool such as ChatGPT in the three months before they were asked, in 2025 and 2026. The EU average rose from 33% to 48%, and use went up in every country with both years. Denmark is the highest in the EU at 68%. Source: Eurostat.",
+      "resources": [
+        "latest"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 20
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          }
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.yr === datum.last"
+          },
+          {
+            "calculate": "toNumber(datum.any_use)",
+            "as": "v"
+          },
+          {
+            "calculate": "isValid(datum.any_use_year_earlier) && datum.any_use_year_earlier !== '' ? toNumber(datum.any_use_year_earlier) : null",
+            "as": "p"
+          },
+          {
+            "calculate": "format(datum.v, '.0f') + '%'",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.p === null ? 'no figure' : format(datum.p, '.1f') + '%'",
+            "as": "plab"
+          },
+          {
+            "calculate": "datum.country_code === 'EU'",
+            "as": "eu"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelPadding": 6,
+              "labelLimit": 200,
+              "labelFontWeight": {
+                "condition": {
+                  "test": "datum.value === 'EU average'",
+                  "value": "bold"
+                },
+                "value": "normal"
+              }
+            }
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "title": "Country"
+            },
+            {
+              "field": "yr",
+              "title": "Year",
+              "type": "quantitative",
+              "format": "d"
+            },
+            {
+              "field": "v",
+              "title": "Used generative AI (%)",
+              "type": "quantitative",
+              "format": ".1f"
+            },
+            {
+              "field": "plab",
+              "title": "A year earlier"
+            }
+          ]
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.p !== null"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "x": {
+                "field": "p",
+                "type": "quantitative"
+              },
+              "x2": {
+                "field": "v"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.eu",
+                  "value": "#111827"
+                },
+                "value": "#d1d5db"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.p !== null"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 55,
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "p",
+                "type": "quantitative"
+              },
+              "color": {
+                "value": "#b6bcc6"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 85,
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Share of people aged 16 to 74 (%)",
+                "scale": {
+                  "domain": [
+                    0,
+                    80
+                  ]
+                },
+                "axis": {
+                  "tickCount": 5,
+                  "format": "d",
+                  "gridColor": "#eef0f3",
+                  "orient": "bottom"
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.eu",
+                  "value": "#111827"
+                },
+                "value": "#6b7280"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 9,
+              "fontSize": 12
+            },
+            "encoding": {
+              "x": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.eu",
+                  "value": "#111827"
+                },
+                "value": "#4b5563"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "window": [
+                  {
+                    "op": "rank",
+                    "as": "rk"
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "v",
+                    "order": "descending"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.rk === 1"
+              },
+              {
+                "calculate": "toString(datum.last)",
+                "as": "t"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -15,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "x": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "window": [
+                  {
+                    "op": "rank",
+                    "as": "rk"
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "v",
+                    "order": "descending"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.rk === 1 && datum.p !== null"
+              },
+              {
+                "calculate": "toString(datum.last - 1)",
+                "as": "t"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -15,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "p",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "use-by-age",
+      "title": "Three in four young people in the EU use generative AI, but only one in seven of those aged 65 to 74",
+      "description": "Share of people in each age group in the EU who used a generative AI tool in the three months before they were asked. Use rose at every age between 2025 and 2026. It rose most among people aged 35 to 54, by 19 points, against 11 points for 16 to 24 year olds. Source: Eurostat.",
+      "resources": [
+        "use"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "config": {
+          "view": {
+            "stroke": null
+          }
+        },
+        "transform": [
+          {
+            "filter": "datum.country_code === 'EU' && datum.breakdown === 'Age' && datum.group !== '75 to 89'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum.yr >= datum.last - 1"
+          },
+          {
+            "calculate": "toNumber(datum.any_use)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.yr === datum.last",
+            "as": "new"
+          },
+          {
+            "calculate": "toString(datum.yr)",
+            "as": "series"
+          },
+          {
+            "calculate": "format(datum.v, '.0f') + '%'",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "group",
+            "type": "ordinal",
+            "title": "Age",
+            "sort": [
+              "16 to 24",
+              "25 to 34",
+              "35 to 44",
+              "45 to 54",
+              "55 to 64",
+              "65 to 74"
+            ],
+            "axis": {
+              "labelAngle": 0,
+              "ticks": false,
+              "labelPadding": 8
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Share of the age group (%)",
+            "scale": {
+              "domain": [
+                0,
+                90
+              ]
+            },
+            "axis": {
+              "tickCount": 5,
+              "format": "d",
+              "gridColor": "#eef0f3",
+              "domain": false,
+              "ticks": false
+            }
+          },
+          "color": {
+            "condition": {
+              "test": "datum.new",
+              "value": "#111827"
+            },
+            "value": "#8b929d"
+          },
+          "tooltip": [
+            {
+              "field": "group",
+              "title": "Age"
+            },
+            {
+              "field": "series",
+              "title": "Year"
+            },
+            {
+              "field": "v",
+              "title": "Used generative AI (%)",
+              "type": "quantitative",
+              "format": ".1f"
+            }
+          ]
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "detail": {
+                "field": "series"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 65,
+              "opacity": 1
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.new"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -14,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "!datum.new"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": 18,
+              "dx": -8,
+              "fontSize": 12
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.group === '16 to 24'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -14,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "series"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

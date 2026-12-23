@@ -1,0 +1,20 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "isoc_ai_iaiu.csv",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/isoc_ai_iaiu/A.IND_TOTAL+Y16_24+Y25_34+Y35_44+Y45_54+Y55_64+Y65_74+Y75_89+F_Y16_74+M_Y16_74+I0_2+I3_4+I5_8+SAL_SELF_FAM+UNE+STUD+RETIR_OTHER+ISCO0_5+ISCO6_9+IND_DEG1+IND_DEG2+IND_DEG3.I_IUAI+I_IUAIPR+I_IUAIWP+I_IUAIFE.PC_IND.?format=SDMX-CSV",
+      "bytes": 510939,
+      "sha256": "fbd3d7f97dbbbbcc6dd8f23bfcfe8fbc5671ecd6fb3e5762c0dc845552293675",
+      "note": "bytes and sha256 are of the download; the saved file leaves out Kosovo (XK)"
+    },
+    {
+      "name": "isoc_ai_iaiuxr.csv",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/isoc_ai_iaiuxr/A.IND_TOTAL+Y16_24+Y25_34+Y35_44+Y45_54+Y55_64+Y65_74+Y75_89+F_Y16_74+M_Y16_74+I0_2+I3_4+I5_8+SAL_SELF_FAM+UNE+STUD+RETIR_OTHER+ISCO0_5+ISCO6_9+IND_DEG1+IND_DEG2+IND_DEG3.I_IUAIX_NUNN+I_IUAIX_NUUNK+I_IUAIX_NUUSE+I_IUAIX_NUSEC+I_IUAIX_NUETH+I_IUAIX_NUOTH.PC_IND_IUAIX.?format=SDMX-CSV",
+      "bytes": 820159,
+      "sha256": "400a87ec6589071d654dba75e66a570007853b948ef7506cdb755919d14ed2e1",
+      "note": "bytes and sha256 are of the download; the saved file leaves out Kosovo (XK)"
+    }
+  ]
+}
