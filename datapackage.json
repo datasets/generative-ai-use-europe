@@ -1,7 +1,7 @@
 {
   "name": "generative-ai-use-europe",
   "title": "Generative AI Use by Country in Europe",
-  "description": "Share of people who use generative AI tools such as ChatGPT in 35 European countries, by age, sex, education and work, and what they use them for. In the EU it rose from a third in 2025 to nearly half in 2026.",
+  "description": "Nearly half of people in the EU used generative AI tools such as ChatGPT in 2026, up from a third in 2025. Use in 35 European countries by age, sex, education and work, and what people use them for.",
   "keywords": [
     "generative ai use by country",
     "chatgpt users by country",
@@ -1157,14 +1157,6 @@
               "detail": {
                 "field": "series"
               }
-            }
-          },
-          {
-            "mark": {
-              "type": "point",
-              "filled": true,
-              "size": 65,
-              "opacity": 1
             }
           },
           {
