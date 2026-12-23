@@ -523,7 +523,7 @@
           {
             "name": "doubtful",
             "type": "boolean",
-            "description": "True if DataHub thinks some answers were swapped at source for that country and year."
+            "description": "True if DataHub thinks some answers were swapped at source for that country and year. The EU average is never marked, though doubtful countries feed into it in 2026."
           }
         ]
       }
